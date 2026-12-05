@@ -2,14 +2,14 @@
 <!-- NominalCAD. Copyright (c) 2026 NominalCAD. All rights reserved. See COPYRIGHT.txt -->
 <html lang="en">
 <head>
-<script>(function(){var mine='3eded69';if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){t=(t||'').trim();if(!/^[0-9a-f]{6,12}$/.test(t)||t===mine)return;var tried='';try{tried=sessionStorage.getItem('nominalcad.build')||'';sessionStorage.setItem('nominalcad.build',t);}catch(e){return;}if(tried!==t)location.replace(location.pathname+'?v='+t);}).catch(function(){});})();</script>
+<script>(function(){var mine='fdd0924';if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){t=(t||'').trim();if(!/^[0-9a-f]{6,12}$/.test(t)||t===mine)return;var tried='';try{tried=sessionStorage.getItem('nominalcad.build')||'';sessionStorage.setItem('nominalcad.build',t);}catch(e){return;}if(tried!==t)location.replace(location.pathname+'?v='+t);}).catch(function(){});})();</script>
 <meta charset="utf-8">
 <title>NominalCAD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="css/style.css?v=3eded69">
-<link rel="stylesheet" href="css/catalog.css?v=3eded69">
-<link rel="stylesheet" href="css/phone.css?v=3eded69">
-<link rel="stylesheet" href="css/phonepages.css?v=3eded69">
+<link rel="stylesheet" href="css/style.css?v=fdd0924">
+<link rel="stylesheet" href="css/catalog.css?v=fdd0924">
+<link rel="stylesheet" href="css/phone.css?v=fdd0924">
+<link rel="stylesheet" href="css/phonepages.css?v=fdd0924">
 </head>
 <body data-tab="design">
 <script>'use strict';const PHONE_CHOICE_KEY='woodshop.phone.page';const PHONE_SHORT_SIDE_MAX=600;function phoneFacts(){const media=query=>{try{return!!(window.matchMedia&&window.matchMedia(query).matches);}
@@ -120,7 +120,8 @@ phoneReadHash();window.PHONE_PAGE=phonePageWanted();window.addEventListener('has
         <button class="mi" data-cmd="updatePrices" data-hosted="hide" title="Asks the national lumber price index how much boards and plywood have moved, and moves the estimates. Prices you typed are never changed."><svg class="i"><use href="#i-refresh"/></svg><span>Update prices</span><kbd></kbd></button>
         <button class="mi" data-cmd="priceBook" title="Every price the program uses, where each one comes from, and your store"><svg class="i"><use href="#i-price"/></svg><span>Price book&hellip;</span><kbd></kbd></button>
         <div class="msep"></div>
-        <button class="mi" id="bPrint"><svg class="i"><use href="#i-print"/></svg><span data-hosted="hide">Print instructions</span><span data-hosted="only">How to print&hellip;</span><kbd>Ctrl+P</kbd></button>
+        <button class="mi" id="bPrint" title="Prints one packet: the Cut list &amp; shopping pages, then the Build instructions"><svg class="i"><use href="#i-print"/></svg><span data-hosted="hide">Print cut list and instructions</span><span data-hosted="only">How to print&hellip;</span><kbd>Ctrl+P</kbd></button>
+        <button class="mi" data-cmd="printPage" data-hosted="hide" title="Prints only the page tab that is open (Cut list &amp; shopping, Build instructions or Fasteners)"><i></i><span>Print this page only</span><kbd></kbd></button>
       </div>
     </div>
     <nav class="tabs" aria-label="Steps">
@@ -144,6 +145,8 @@ phoneReadHash();window.PHONE_PAGE=phonePageWanted();window.addEventListener('has
 
   
   <div class="ribbon" id="ribbon">
+    
+    <button class="rib-arrow l" id="ribLeft" title="Show the ribbon commands to the left" aria-label="Show the ribbon commands to the left"><svg class="i"><use href="#i-chev"/></svg></button>
 
     
     <div class="grp doc-only">
@@ -155,7 +158,7 @@ phoneReadHash();window.PHONE_PAGE=phonePageWanted();window.addEventListener('has
     <div class="grp doc-only">
       <div class="grp-b">
         
-        <button class="rb" data-doc="print" data-hosted="hide" title="Print the page you are looking at (Ctrl+P prints the build instructions)"><svg class="i l"><use href="#i-print"/></svg><span>Print</span></button>
+        <button class="rb" data-doc="print" data-hosted="hide" title="Print the Cut list &amp; shopping pages and the Build instructions together, as one packet (Ctrl+P). File, Print this page only, prints just this page."><svg class="i l"><use href="#i-print"/></svg><span>Print</span></button>
         <button class="rb" data-doc="print" data-hosted="only" title="This online copy cannot print. See how to print the design from your computer."><svg class="i l"><use href="#i-print"/></svg><span>How to<br>print</span></button>
         <button class="rb" data-doc="style" title="Pick the wood, the finish and how fancy the joints are. The pages follow."><svg class="i l"><use href="#i-style"/></svg><span>Style &amp;<br>finish</span></button>
       </div>
@@ -240,7 +243,7 @@ phoneReadHash();window.PHONE_PAGE=phonePageWanted();window.addEventListener('has
             <button class="mi" data-cmd="unfasten"><svg class="i"><use href="#i-unfasten"/></svg><span>Unfasten&hellip;</span><kbd>U</kbd></button>
             <div class="msep"></div>
             <button class="mi" data-click="#bStyle"><i></i><span>Style, finish and difficulty&hellip;</span><kbd></kbd></button>
-            <button class="mi" data-cmd="check" title="Looks for pieces that are not held up, boards that reach too far between their supports, and anything that could tip or lean"><svg class="i"><use href="#i-verify"/></svg><span>Check my design&hellip;</span><kbd>Shift+C</kbd></button>
+            <button class="mi" data-cmd="check" title="Looks for pieces that are not held up, boards that reach too far between their supports, and anything that could tip or lean"><svg class="i"><use href="#i-verify"/></svg><span>Check my design&hellip;</span><kbd>Alt+C</kbd></button>
           </div>
         </div>
       </div>
@@ -346,6 +349,7 @@ phoneReadHash();window.PHONE_PAGE=phonePageWanted();window.addEventListener('has
       </div>
       <div class="cap">Finish</div>
     </div>
+    <button class="rib-arrow r" id="ribRight" title="Show more ribbon commands to the right" aria-label="Show more ribbon commands to the right"><svg class="i"><use href="#i-chev"/></svg></button>
   </div>
 
   
@@ -637,7 +641,7 @@ phoneReadHash();window.PHONE_PAGE=phonePageWanted();window.addEventListener('has
   <div class="dlg-b help" id="helpUse" role="tabpanel">
     <div class="sec">The quick way</div>
     <p>Click <b>Furniture presets</b> (the dark button at the left of the ribbon), pick a design in the middle, set your size on the right, and press <b>Create</b>. Every size has a smallest and a largest value: a box turns red when a number is outside them, and a line says what it must be. If your numbers cannot work together, a warning box says what is wrong, why, and what to change, and nothing is built until they can.
- Then open the <b>Cut list &amp; shopping</b> tab for the shopping list, the cut list and the drawings of each part, and the <b>Build instructions</b> tab for the steps that put the parts together. Print either one from <b>File</b>, then <b>Print</b>.</p>
+ Then open the <b>Cut list &amp; shopping</b> tab for the shopping list, the cut list and the drawings of each part, and the <b>Build instructions</b> tab for the steps that put the parts together. <b>Print</b> (in the ribbon of those tabs, in <b>File</b>, or Ctrl+P) prints both as one packet: the cut list and shopping pages first, then the build instructions, each with its title block and the footer on every sheet. To print only the page you are looking at, use <b>File</b>, then <b>Print this page only</b>.</p>
     <p>New to woodworking? <button class="lnk" data-open-words>Woodworking words</button> explains every name the program uses for a piece (apron, cleat, slat) and shows how each joint is made, with a drawing. On the pages, a highlighted word can be clicked for the same thing.</p>
     <div class="sec">Where things are</div>
     <dl>
@@ -707,10 +711,10 @@ phoneReadHash();window.PHONE_PAGE=phonePageWanted();window.addEventListener('has
 
 
 <datalist id="shapeHoleSizes"><option value='1/8"'><option value='3/8"'><option value='1/2"'><option value='1"'><option value='3"'><option value='4"'><option value='6"'></datalist>
-<script src="three.min.js?v=3eded69"></script>
+<script src="three.min.js?v=fdd0924"></script>
 
 <script>window.THREE||document.write('<p style="position:fixed;z-index:99;left:0;right:0;top:40%;margin:auto;max-width:30em;padding:16px;background:#fff;color:#222;border:2px solid #7a2b1e;font:16px sans-serif">The 3D part of the program (the file three.min.js) did not load, so the design view cannot start. Reload the page. If you copied the program, check that three.min.js is in the same folder as index.html.</p>')</script>
 
-<script src="js/nc.js?v=3eded69"></script>
+<script src="js/nc.js?v=fdd0924"></script>
 </body>
 </html>
